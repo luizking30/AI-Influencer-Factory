@@ -1,218 +1,222 @@
-# AI Influencer Factory Framework
+# AI Influencer Factory
 
-> A modular, scalable framework for creating and managing AI virtual influencers with complete local control.
+> Framework modular para criar e gerenciar influenciadores virtuais com IA — 100% local, sem APIs pagas.
 
-## Vision
+## Status
 
-Build an open-source framework that enables creation of AI virtual influencers from avatar generation to video production, with a focus on engineering quality, modularity, and long-term maintainability.
+**v1.0 em desenvolvimento** — Geração de imagens com FLUX.1 Dev + Kontext, chat com LLM local, galeria de assets.
 
-## Features
+## Stack
 
-- **Modular Architecture** — 7 layers (CORE, DATA, AI ENGINES, ORCHESTRATION, COMPUTE, INFRASTRUCTURE, BUSINESS, APPLICATION)
-- **Local-First** — 100% local execution, no paid APIs required
-- **Multi-Tenant** — Designed for SaaS from day one
-- **Asset-Based** — Focus on reusable assets (faces, clothes, voices, prompts)
-- **Versioned** — Everything is versioned (avatars, workflows, prompts)
-- **Documented** — Complete engineering documentation
+| Camada | Tecnologia |
+|--------|-----------|
+| **Frontend** | React + Vite + TailwindCSS |
+| **Backend** | FastAPI + SQLModel + SQLite |
+| **Image Generation** | ComfyUI + FLUX.1 Dev FP8 + FLUX.1 Kontext Dev FP8 |
+| **LLM** | Ollama (dolphin3-abliterated:8b) — local, sem censura |
+| **GPU** | NVIDIA RTX 3060 12GB |
 
-## Architecture
+## Estrutura do Projeto
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                  APPLICATION LAYER                       │
-│  ┌─────────┐  ┌──────────┐  ┌──────────────────────┐  │
-│  │   API   │  │ Dashboard│  │   Authentication     │  │
-│  └─────────┘  └──────────┘  └──────────────────────┘  │
-└─────────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────────┐
-│                   BUSINESS LAYER                         │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
-│  │Publisher │ │Analytics │ │  Quality │ │ Benchmark│  │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘  │
-└─────────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────────┐
-│               ORCHESTRATION LAYER                        │
-│  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐     │
-│  │Agent Layer  │ │Workflow Reg  │ │Pipeline Mgr  │     │
-│  └─────────────┘ └──────────────┘ └──────────────┘     │
-└─────────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────────┐
-│                  AI ENGINES LAYER                         │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
-│  │  Image   │ │  Voice   │ │Animation │ │ Subtitle │  │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘  │
-└─────────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────────┐
-│                    DATA LAYER                             │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐     │
-│  │Model Registry│ │Asset Registry│ │Character Bible│    │
-│  └──────────────┘ └──────────────┘ └──────────────┘     │
-└─────────────────────────────────────────────────────────┘
+AI-Influencer-Factory/
+├── backend/
+│   ├── app/
+│   │   ├── api/              # FastAPI routers (characters, chat, assets)
+│   │   ├── core/             # Config, prompts, ComfyUI integration
+│   │   │   ├── comfyui/      # Client + workflows (FLUX Dev, FLUX Kontext)
+│   │   │   └── characters/   # Character profiles (Luna)
+│   │   ├── models/           # SQLModel models (Character, Asset)
+│   │   ├── services/         # LLM service, avatar generator
+│   │   ├── db.py             # SQLite engine
+│   │   └── main.py           # FastAPI entrypoint
+│   ├── tests/
+│   ├── .env                  # Environment config
+│   ├── .env.example
+│   ├── requirements.txt
+│   └── quick_generate.py     # Quick test script
+├── frontend/
+│   ├── src/
+│   │   ├── api/              # API client
+│   │   ├── components/       # Sidebar, CharacterForm, Chat, ChatCreator, Gallery
+│   │   ├── pages/            # Dashboard
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── data/
+│   ├── aif.db                # SQLite database
+│   └── assets/               # Generated images
+├── docs/                     # Engineering documentation
+├── start.ps1                # Script: iniciar todos os serviços
+├── stop.ps1                 # Script: parar todos os serviços
+└── .gitignore
 ```
 
 ## Quick Start
 
-### Prerequisites
+### Pré-requisitos
 
-- GPU: NVIDIA RTX 3050 8GB (min) or RTX 3060 12GB (recommended)
-- RAM: 16GB (min) or 32GB (recommended)
-- Storage: 100GB SSD
-- Python 3.11+
-- CUDA 12.6+
+- **GPU**: NVIDIA RTX 3060 12GB (mínimo)
+- **RAM**: 16GB
+- **Storage**: 50GB livres (modelos)
+- **Python**: 3.11+
+- **Node.js**: 18+
+- **CUDA**: 12.6+
 
-### Installation
+### 1. Instalar ComfyUI + Modelos
 
-```bash
-# Clone repository
-git clone https://github.com/yourusername/AI-Influencer-Factory.git
-cd AI-Influencer-Factory
-
-# Create virtual environment
-python -m venv venv
-.\venv\Scripts\activate  # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Install PyTorch with CUDA
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
-
-# Install ComfyUI
-cd D:\AI
+```powershell
+# Clonar ComfyUI
+cd "c:\Users\pc\CascadeProjects\ai influencer"
 git clone https://github.com/comfyanonymous/ComfyUI.git
 cd ComfyUI
 pip install -r requirements.txt
 
-# Download models (see docs/ModelRegistry.md)
+# Baixar modelos (via huggingface_hub)
+pip install huggingface_hub
+
+# FLUX.1 Dev FP8 (~17GB) → models/checkpoints/
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('Comfy-Org/flux1-dev', 'flux1-dev-fp8.safetensors', local_dir='models/checkpoints')"
+
+# FLUX.1 Kontext Dev FP8 (~12GB) → models/diffusion_models/
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('Comfy-Org/flux1-kontext-dev_ComfyUI', 'split_files/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors', local_dir='models/diffusion_models')"
+
+# VAE (~320MB) → models/vae/
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('ffxvs/vae-flux', 'ae.safetensors', local_dir='models/vae')"
+
+# Text encoders → models/text_encoders/
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('comfyanonymous/flux_text_encoders', 'clip_l.safetensors', local_dir='models/text_encoders')"
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('comfyanonymous/flux_text_encoders', 't5xxl_fp8_e4m3fn_scaled.safetensors', local_dir='models/text_encoders')"
 ```
 
-See [Installation.md](docs/Installation.md) for detailed instructions.
+### 2. Instalar Ollama (LLM Local)
 
-## Documentation
-
-- [Vision.md](docs/Vision.md) — Project vision and objectives
-- [Architecture.md](docs/Architecture.md) — Complete architecture documentation
-- [Requirements.md](docs/Requirements.md) — Hardware and software requirements
-- [Roadmap.md](docs/Roadmap.md) — Development phases and milestones
-- [DatabaseDesign.md](docs/DatabaseDesign.md) — Multi-tenant database schema
-- [APIArchitecture.md](docs/APIArchitecture.md) — API design and endpoints
-- [AgentArchitecture.md](docs/AgentArchitecture.md) — AI agent layer design
-- [Security.md](docs/Security.md) — Security best practices
-- [ModelRegistry.md](docs/ModelRegistry.md) — AI models catalog
-- [CharacterBible.md](docs/CharacterBible.md) — Character definition guide
-- [PromptGuide.md](docs/PromptGuide.md) — Prompt engineering guide
-- [WorkflowGuide.md](docs/WorkflowGuide.md) — ComfyUI workflows
-- [Installation.md](docs/Installation.md) — Installation guide
-
-## Project Structure
-
-```
-AI-Influencer-Factory/
-├── docs/                   # Documentation
-├── config/                 # Configuration files
-├── database/               # Database schema and migrations
-├── application/            # API and services
-│   ├── api/               # FastAPI endpoints
-│   ├── services/          # Business logic
-│   ├── controllers/       # Request handlers
-│   ├── schemas/           # Pydantic models
-│   └── authentication/    # JWT and auth
-├── storage/               # Storage abstraction
-├── compute/               # GPU workers
-├── infrastructure/        # Logging, monitoring, security
-├── assets/                # Reusable assets
-│   ├── avatars/
-│   ├── clothes/
-│   ├── voices/
-│   └── backgrounds/
-├── outputs/               # Generated content
-│   ├── images/
-│   ├── audio/
-│   ├── videos/
-│   └── subtitles/
-├── workflows/             # ComfyUI workflows
-│   ├── v1/
-│   ├── v2/
-│   └── experimental/
-├── pipelines/             # Content pipelines
-├── prompts/               # Prompt library
-├── scripts/               # Python scripts
-│   ├── engines/
-│   ├── agents/
-│   └── database/
-├── knowledge_base/        # Knowledge accumulation
-└── experiment_lab/        # Testing area
+```powershell
+# Baixar de https://ollama.com/download
+ollama pull huihui_ai/dolphin3-abliterated:8b
 ```
 
-## AI Engines
+### 3. Backend
 
-### Image Engine
-- SD 1.5 Realistic Vision (RTX 3050)
-- SDXL Turbo (RTX 3060)
-- FLUX.1 NF4 (RTX 3060+)
+```powershell
+# Criar venv
+python -m venv C:\AIF-venv
+C:\AIF-venv\Scripts\activate
 
-### Voice Engine
-- Chatterbox (best quality, cloning)
-- Kokoro-82M (lightweight)
-- Piper (ultra-light, CPU)
-- XTTS v2 (multi-language, non-commercial)
+# Instalar dependências
+cd "c:\Users\pc\CascadeProjects\ai influencer\AI-Influencer-Factory\backend"
+pip install -r requirements.txt
 
-### Animation Engine
-- LivePortrait (best quality)
-- Hallo2 (more realistic)
-- MuseTalk (fast)
+# Configurar .env
+copy .env.example .env
 
-### Subtitle Engine
-- Whisper v3 (industry standard)
+# Rodar
+python -m uvicorn app.main:app --reload
+```
+
+### 4. Frontend
+
+```powershell
+cd "c:\Users\pc\CascadeProjects\ai influencer\AI-Influencer-Factory\frontend"
+npm install
+npm run dev
+```
+
+### 5. Acessar
+
+- **App**: http://localhost:5173
+- **API docs**: http://localhost:8000/docs
+- **ComfyUI**: http://localhost:8188
+
+## Como Funciona
+
+```
+Usuário digita no chat ("Luna na praia")
+  ↓
+Backend → Ollama LLM interpreta pedido
+  ↓
+LLM retorna JSON: { scenario, outfit, location, mood, pose }
+  ↓
+Backend constrói prompt em linguagem natural (estilo FLUX)
+  ↓
+Se há imagem de referência → FLUX.1 Kontext (edita mantendo identidade)
+Se não há referência → FLUX.1 Dev (gera do zero)
+  ↓
+ComfyUI executa workflow via API
+  ↓
+Imagem salva em data/assets/ e registrada no SQLite
+  ↓
+Frontend exibe na galeria
+```
+
+## Modelos de IA
+
+| Modelo | Função | Tamanho | VRAM | Licença |
+|--------|--------|---------|------|---------|
+| FLUX.1 Dev FP8 | Text-to-image | ~17GB | ~10GB | Non-Commercial |
+| FLUX.1 Kontext Dev FP8 | Image editing + consistência facial | ~12GB | ~10GB | Non-Commercial |
+| ae.safetensors (VAE) | Decoder latent → pixel | ~320MB | — | — |
+| clip_l + t5xxl | Text encoders | ~5GB | — | — |
+| llama3.2-abliterate:3b | LLM (interpretação de pedidos) | ~2.2GB | CPU | Llama Community |
+
+## Documentação
+
+- [Vision.md](docs/Vision.md) — Visão e objetivos
+- [Architecture.md](docs/Architecture.md) — Arquitetura completa
+- [AI-Stack.md](docs/AI-Stack.md) — Stack de IA com hierarquia Engine > Modelo
+- [Model-Registry.md](docs/Model-Registry.md) — Inventário detalhado de modelos versionados
+- [Benchmark-Registry.md](docs/Benchmark-Registry.md) — Desempenho medido por hardware
+- [Requirements.md](docs/Requirements.md) — Requisitos de hardware/software
+- [Roadmap.md](docs/Roadmap.md) — Fases e milestones
+- [Installation.md](docs/Installation.md) — Guia de instalação detalhado
+- [CharacterBible.md](docs/CharacterBible.md) — Definição de personagens
+- [PromptGuide.md](docs/PromptGuide.md) — Guia de prompts
+- [WorkflowGuide.md](docs/WorkflowGuide.md) — Workflows ComfyUI
+- [DatabaseDesign.md](docs/DatabaseDesign.md) — Schema do banco
+- [APIArchitecture.md](docs/APIArchitecture.md) — Design da API
+- [AgentArchitecture.md](docs/AgentArchitecture.md) — Camada de agentes (futuro)
+- [Security.md](docs/Security.md) — Segurança
 
 ## Roadmap
 
-### Phase 1 — Documentation (1-2 days)
-- ✅ Complete architecture documentation
-- ✅ GitHub repository setup
-- ✅ Folder structure definition
+### v1.0 — Image Generation MVP (atual)
+- [x] Backend FastAPI + SQLModel + SQLite
+- [x] Frontend React + Chat + Galeria
+- [x] ComfyUI integration com FLUX.1 Dev + Kontext
+- [x] LLM local (Ollama) para interpretação de pedidos
+- [ ] Testes automatizados
+- [ ] Documentação finalizada
 
-### Phase 2 — Implementation (2-3 weeks)
-- Environment setup
-- Database implementation
-- AI engines integration
-- Pipeline development
-- First video generation
+### v1.5 — UX + Upscale
+- [ ] Múltiplos personagens
+- [ ] Editor de prompts
+- [ ] Upscale (ESRGAN)
+- [ ] Exportação de imagens
 
-### Phase 3 — Scale (2-3 months)
-- Agent Layer
-- Job Queue
-- API development
-- Dashboard
-- Multi-tenant SaaS
-- Cloud deployment
+### v2.0 — Voice + Video + Lip Sync
+- [ ] Speech Engine (XTTS/Chatterbox/Kokoro)
+- [ ] Video Engine (LivePortrait)
+- [ ] Lip Sync Engine (LatentSync/MuseTalk)
+- [ ] Video Composer (FFmpeg)
 
-See [Roadmap.md](docs/Roadmap.md) for details.
+### v2.5 — Image-to-Video
+- [ ] Video Engine — image-to-video (LTX/Wan)
 
-## Contributing
+### v3.0 — SaaS
+- [ ] Multi-tenant
+- [ ] Job Queue (Redis/Celery)
+- [ ] Cloud GPU
+- [ ] Billing
 
-This is a personal project in early development. Contributions will be accepted after Phase 2 completion.
+## Licença
 
-## License
-
-MIT License — See LICENSE file for details.
+MIT — Veja [LICENSE](LICENSE) para detalhes.
 
 ## Acknowledgments
 
-- ComfyUI — Node-based UI for Stable Diffusion
-- LivePortrait — State-of-the-art talking head animation
-- Chatterbox — High-quality TTS
-- Whisper — OpenAI's speech recognition
-- And all open-source AI projects that make this possible
-
-## Contact
-
-For questions or discussions, please open an issue on GitHub.
-
----
-
-**Note:** This framework is under active development. APIs and architecture may change before v1.0 release.
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) — Node-based UI para image generation
+- [FLUX.1](https://blackforestlabs.ai/) — Modelos de image generation
+- [Ollama](https://ollama.com/) — LLM local
+- [FastAPI](https://fastapi.tiangolo.com/) — Backend framework
+- [React](https://react.dev/) — Frontend framework

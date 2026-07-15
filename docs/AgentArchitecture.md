@@ -1,4 +1,6 @@
-# Agent Architecture — AI Influencer Factory Framework
+# Agent Architecture — AI Influencer Factory
+
+> **Nota:** A v1.0 atual não possui Agent Layer. Este documento descreve a **visão futura (v3.0 SaaS)** onde agentes automatizam a criação de conteúdo end-to-end.
 
 ## Visão Geral
 
@@ -118,7 +120,7 @@ class ScriptWriterAgent(BaseAgent):
 - Roteiro
 - Cenário desejado
 - Personagem
-- Engine (SD 1.5, FLUX, etc.)
+- Engine (Flux, SDXL, etc.)
 
 **Saída:**
 - Prompt positivo
@@ -130,7 +132,7 @@ class ScriptWriterAgent(BaseAgent):
 class PromptEngineerAgent(BaseAgent):
     def generate_image_prompt(self, script: Script, scene: str, character: Character) -> Prompt:
         prompt = f"""
-        Gere um prompt para Stable Diffusion 1.5.
+        Gere um prompt para FLUX.1 Dev.
         
         Cenário: {scene}
         Personagem: {character.name}
@@ -139,11 +141,14 @@ class PromptEngineerAgent(BaseAgent):
         
         Roteiro: {script.text}
         
+        FLUX usa linguagem natural (não tags).
+        FLUX não usa negative prompt.
+        
         Retorne:
-        - Positive prompt
-        - Negative prompt
-        - CFG scale (7-12)
-        - Steps (20-50)
+        - Prompt em linguagem natural
+        - CFG: 1.0
+        - Guidance: 3.5
+        - Steps: 20
         """
         
         result = self.llm.generate(prompt)

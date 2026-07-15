@@ -1,4 +1,6 @@
-# Security — AI Influencer Factory Framework
+# Security — AI Influencer Factory
+
+> **Nota:** A v1.0 atual é local e single-user, sem autenticação. Este documento descreve a **visão futura (v3.0 SaaS)** com security em camadas.
 
 ## Visão Geral
 

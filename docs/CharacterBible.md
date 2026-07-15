@@ -1,4 +1,6 @@
-# Character Bible — AI Influencer Factory Framework
+# Character Bible — AI Influencer Factory
+
+> **Nota:** A v1.0 atual tem a Luna definida em `backend/app/core/characters/luna/profile.py`. Este documento descreve a estrutura completa do Character Bible para futuras personagens.
 
 ## Visão Geral
 
@@ -265,7 +267,7 @@ content_restrictions:
 
 ## Integração com Engines
 
-### Image Engine
+### Image Engine (FluxEngine)
 
 O Character Bible informa:
 - Aparência física (hair, eyes, skin)
@@ -273,7 +275,7 @@ O Character Bible informa:
 - Cores favoritas
 - Acessórios
 
-### Voice Engine
+### Speech Engine (XTTSEngine / ChatterboxEngine / KokoroEngine)
 
 O Character Bible informa:
 - Tom de voz
@@ -282,12 +284,18 @@ O Character Bible informa:
 - Emoção
 - Sotaque
 
-### Animation Engine
+### Video Engine (LivePortraitEngine / LTXEngine / WanEngine)
 
 O Character Bible informa:
 - Gestos
 - Expressões
 - Linguagem corporal
+
+### Lip Sync Engine (LatentSyncEngine / MuseTalkEngine)
+
+O Character Bible informa:
+- Expressões faciais
+- Sincronia esperada com áudio
 
 ### Script Writer Agent
 

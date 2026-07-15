@@ -1,4 +1,6 @@
-# API Architecture — AI Influencer Factory Framework
+# API Architecture — AI Influencer Factory
+
+> **Nota:** A v1.0 atual usa FastAPI com routers simples em `backend/app/api/` (characters, chat, assets). A arquitetura completa abaixo (controllers, services, schemas, auth) é a **visão futura (v3.0 SaaS)**. Veja `Architecture.md` para detalhes da implementação atual.
 
 ## Visão Geral
 
@@ -214,9 +216,12 @@ Response:
   "name": "Gaming Review Pipeline",
   "type": "gaming-review",
   "config": {
-    "image_engine": "SD 1.5",
-    "voice_engine": "Chatterbox",
-    "animation_engine": "LivePortrait",
+    "image_engine": "flux",
+    "image_model": "dev",
+    "speech_engine": "xtts",
+    "video_engine": "liveportrait",
+    "lipsync_engine": "latent_sync",
+    "upscale_engine": "esrgan",
     "resolution": "1080x1920"
   }
 }

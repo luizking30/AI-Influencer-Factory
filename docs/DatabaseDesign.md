@@ -1,4 +1,6 @@
-# Database Design — AI Influencer Factory Framework
+# Database Design — AI Influencer Factory
+
+> **Nota:** A v1.0 atual usa SQLite simples com SQLModel (tabelas `Character` e `Asset`). O schema multi-tenant abaixo é a **visão futura (v3.0 SaaS)**. Veja `backend/app/models/` para os models atuais.
 
 ## Visão Geral
 
@@ -286,19 +288,25 @@ def downgrade():
     # ... outras tabelas
 ```
 
-## Seeds (Dados Iniciais)
+> **Nota:** O inventário detalhado e versionado de modelos está em `docs/Model-Registry.md`.
+> O seed abaixo é uma versão simplificada para o banco de dados.
 
 ### Model Registry Seed
 
 ```sql
 INSERT INTO model_registry (name, type, version, license, vram_min_gb, quality_score) VALUES
-('SD 1.5 Realistic Vision', 'image', 'v6.0', 'CreativeML Open RAIL-M', 4, 8.5),
-('SDXL Turbo', 'image', 'v1.0', 'CreativeML Open RAIL-M', 8, 9.0),
-('FLUX.1 NF4', 'image', 'v1.0', 'Apache 2.0', 6, 9.5),
-('Chatterbox', 'voice', 'v1.0', 'MIT', 4, 9.0),
-('Kokoro-82M', 'voice', 'v1.0', 'Apache 2.0', 2, 8.5),
-('LivePortrait', 'animation', 'v1.0', 'Apache 2.0', 4, 9.0),
-('Whisper', 'subtitle', 'v3.0', 'MIT', 1, 9.5);
+('FLUX.1 Dev FP8', 'image', '1.0.0', 'Non-Commercial', 12, 9.5),
+('FLUX.1 Kontext Dev FP8', 'image', '1.0.0', 'Non-Commercial', 12, 9.5),
+('FLUX.1 Schnell FP8', 'image', '1.0.0', 'Apache 2.0', 12, 9.0),
+('XTTS v2', 'voice', '2.0', 'CPML', 4, 8.5),
+('Chatterbox', 'voice', '1.0.0', 'MIT', 8, 9.0),
+('Kokoro-82M', 'voice', '0.1', 'Apache 2.0', 0, 8.5),
+('LivePortrait', 'video', '1.0.0', 'Apache 2.0', 6, 9.0),
+('LTX-Video', 'video', '1.0.0', 'Apache 2.0', 12, 8.5),
+('LatentSync', 'lipsync', '1.0.0', 'Apache 2.0', 8, 9.0),
+('MuseTalk', 'lipsync', '1.0.0', 'MIT', 6, 8.0),
+('ESRGAN', 'upscale', '1.0.0', 'MIT', 2, 8.0),
+('SUPIR', 'upscale', '1.0.0', 'Apache 2.0', 8, 9.5);
 ```
 
 ## Repositories (Data Access Layer)

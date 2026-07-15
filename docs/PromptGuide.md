@@ -1,26 +1,42 @@
-# Prompt Guide — AI Influencer Factory Framework
+# Prompt Guide — AI Influencer Factory
+
+> **Nota:** A v1.0 atual usa **FLUX.1 Dev + Kontext** com **prompts em linguagem natural** (não tags separadas por vírgula) e **sem negative prompt**. As seções abaixo descrevem both o estilo FLUX atual e a referência futura para outros modelos.
 
 ## Visão Geral
 
-Guia de padrões e convenções para prompts de IA, garantindo consistência e qualidade na geração de imagens, roteiros e conteúdo.
+Guia de padrões e convenções para prompts de IA, garantindo consistência e qualidade na geração de imagens.
 
-## Estrutura de Prompts
+## Prompts FLUX (v1.0 — Atual)
 
-### Componentes de um Prompt
+### Estilo
 
-```
-[Subject] + [Action] + [Context] + [Style] + [Technical Parameters]
-```
+FLUX.1 prefere **linguagem natural descritiva** em vez de tags separadas por vírgula. Não usa negative prompt.
 
-### Exemplo
+### Estrutura
 
 ```
-A young Brazilian woman (Subject)
-smiling at the camera (Action)
-in a modern gaming setup with RGB lighting (Context)
-photorealistic, 8K, cinematic lighting (Style)
---ar 9:16 --cfg 7.5 --steps 30 (Technical Parameters)
+[Descrição da pessoa] [ação/pose] [ambiente/cenário] [estilo fotográfico] [detalhes técnicos]
 ```
+
+### Exemplo: Luna na praia
+
+```
+A young Brazilian woman with long brown wavy hair and brown eyes, smiling warmly,
+wearing a red bikini, standing on a tropical beach at golden hour with palm trees
+in the background, photorealistic photography, natural lighting, highly detailed,
+shot on a Canon EOS R5 with a 50mm lens
+```
+
+### Diferenças vs SD 1.5
+
+| Aspecto | SD 1.5 (antigo) | FLUX.1 (atual) |
+|---------|-----------------|----------------|
+| Estilo | Tags separadas por vírgula | Linguagem natural |
+| Negative prompt | Necessário | Não usado |
+| CFG | 7-12 | 1.0 |
+| Guidance | N/A | 3.5 (via FluxGuidance) |
+| Resolução | 512×768 | 1024×1024 |
+| Steps | 25-30 | 20 |
 
 ## Categorias de Prompts
 
@@ -224,7 +240,9 @@ high energy
 
 ## Negative Prompts
 
-### Universal Negative Prompt
+> **Importante:** FLUX.1 **não usa negative prompt**. O campo existe no workflow mas fica vazio. As seções abaixo são **referência para SD 1.5/SDXL futuros** apenas.
+
+### Universal Negative Prompt (SD 1.5/SDXL apenas)
 
 ```
 ugly, blurry, low quality, distorted, deformed,
@@ -236,7 +254,7 @@ nsfw, nudity, sexual content
 
 ### Específico por Categoria
 
-#### Avatar
+#### Avatar (SD 1.5/SDXL apenas)
 
 ```
 ugly, blurry, low quality, distorted face,
@@ -245,14 +263,14 @@ bad eyes, crossed eyes, asymmetrical face,
 old, wrinkles, overweight
 ```
 
-#### Scene
+#### Scene (SD 1.5/SDXL apenas)
 
 ```
 cluttered, messy, dirty, dark, underexposed,
 overexposed, harsh shadows, noise, grain
 ```
 
-#### Clothing
+#### Clothing (SD 1.5/SDXL apenas)
 
 ```
 wrinkled, ill-fitting, transparent, inappropriate,
@@ -286,12 +304,14 @@ logos, text, patterns that clash
 ### FLUX
 
 ```
---cfg 3.5
---steps 28
+--cfg 1.0
+--steps 20
 --sampler euler
+--scheduler simple
 --seed [random]
 --width 1024
 --height 1024
+--guidance 3.5
 ```
 
 ## Convenções de Nomenclatura
@@ -371,7 +391,7 @@ class PromptEngineerAgent(BaseAgent):
 - [ ] Descrição clara do subject
 - [ ] Contexto definido (local, iluminação)
 - [ ] Estilo especificado (photorealistic, 8K)
-- [ ] Negative prompt incluído
+- [ ] Negative prompt incluído (apenas SD 1.5/SDXL — FLUX não usa)
 - [ ] Parâmetros técnicos definidos
 - [ ] Consistente com Character Bible
 - [ ] Versionado
@@ -493,8 +513,9 @@ parameters:
 
 ### Otimização
 
-- Usar negative prompts eficientes
-- Ajustar CFG scale
+- FLUX: não usa negative prompt (campo vazio)
+- SD 1.5/SDXL: usar negative prompts eficientes
+- Ajustar CFG scale (FLUX: 1.0, SD: 7-12)
 - Experimentar com samplers
 - Monitorar qualidade vs tempo
 

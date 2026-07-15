@@ -5,74 +5,41 @@ __pycache__/
 *.so
 .Python
 build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
 *.egg
-MANIFEST
+
+# Virtual environments
 venv/
+.venv/
 env/
 ENV/
-.venv
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
 
 # Database
 *.db
 *.sqlite
 *.sqlite3
-database/*.db
-database/*.sqlite
-database/*.sqlite3
 
-# Models (stored separately in D:\AI\Models\)
-D:\AI\Models\
-
-# Outputs
-outputs/
-*.mp4
-*.avi
-*.mov
-*.wav
-*.mp3
-*.flac
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.srt
-
-# Assets (large files)
-assets/*.png
-assets/*.jpg
-assets/*.jpeg
-assets/*.mp4
-assets/*.wav
+# Generated assets (images, audio, video)
+data/assets/*.png
+data/assets/*.jpg
+data/assets/*.jpeg
+data/assets/*.mp4
+data/assets/*.wav
+data/assets/*.mp3
 
 # Config with secrets
-config/secrets.yaml
-config/local.yaml
 .env
 .env.local
 .env.*.local
 
-# ComfyUI
-ComfyUI/
-models/
-outputs/
-
 # Logs
 *.log
 logs/
-*.logs
 
 # IDE
 .vscode/
@@ -109,4 +76,3 @@ backups/
 
 # Cache
 .cache/
-__pycache__/
